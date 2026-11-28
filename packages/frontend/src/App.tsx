@@ -51,7 +51,7 @@ const App = () => {
   const filter = useFilter()
   const [logged, setLogged] = useState(false)
   const [loading, setLoading] = useState(true)
-  const [currentTheme, setCurrentTheme] = useState(Theme.Light)
+  const [currentTheme, setCurrentTheme] = useState(Theme.Dark)
 
   useEffect(() => {
     const interceptorId = axios.interceptors.response.use(
