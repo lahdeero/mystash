@@ -23,6 +23,7 @@ import Settings from './components/Settings'
 import { consumeGitHubOAuth } from './utils/githubOAuth'
 import { Theme, themes } from './layout/colors'
 import { useAppDispatch, useAppSelector } from './store'
+import type { Credentials } from '@mystash/shared'
 
 const Content = styled.div`
   flex: 1 0 auto;
@@ -96,7 +97,7 @@ const App = () => {
     const parsed = queryString.parse(window.location.search)
     const callback = () => {
       const loggedUserJSON = window.localStorage.getItem(MS_TOKEN)
-      window.history.pushState({ path: '/' }, 'title', '/')
+      navigate('/', { replace: true })
       if (!logged && loggedUserJSON) {
         setLogged(true)
         init()
@@ -155,7 +156,7 @@ const App = () => {
     setLogged(false)
   }
 
-  const login = (credentials: any) => dispatch(actionForLogin(credentials))
+  const login = (credentials: Credentials) => dispatch(actionForLogin(credentials))
 
   if (logged) {
     if (user && !user.hasAcceptedTerms) {

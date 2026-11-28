@@ -77,3 +77,30 @@ test('clears the browser session when logout rejects an invalid token', async ({
   })
   expect(cleanup.status()).toBe(204)
 })
+
+test('shows the notes list after email login when the previous session expired', async ({ page }) => {
+  const email = randomEmail()
+  const password = 'password123'
+  const registration = await page.request.post('http://localhost:8000/api/register', {
+    data: { email, password, nickname: 'e2e-expired-login' },
+  })
+  expect(registration.status()).toBe(201)
+
+  await page.goto('/')
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Password').fill(password)
+  await page.getByRole('button', { name: 'Login' }).click()
+  await expect(page.getByRole('link', { name: 'Logout' })).toBeVisible()
+
+  await page.evaluate(() => localStorage.setItem('MS_token', 'expired-token'))
+  await page.reload()
+  await expect(page.getByLabel('Email')).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('MS_token'))).toBeNull()
+
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Password').fill(password)
+  await page.getByRole('button', { name: 'Login' }).click()
+
+  await expect(page.getByRole('link', { name: 'Logout' })).toBeVisible()
+  await expect(page.getByText('You have no notes. Add one by clicking the "Add note" button!')).toBeVisible()
+})

@@ -41,3 +41,8 @@ export type ErrorResponse = {
 export type RegisterRequest = Omit<UserWithPassword, 'tier' | 'hasAcceptedTerms'> & {}
 
 export type RegisterResponse = User
+
+export type Credentials = {
+  email: string
+  password: string
+}

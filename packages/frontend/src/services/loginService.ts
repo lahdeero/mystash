@@ -2,7 +2,7 @@ import API, { isAxiosError } from 'axios'
 import type { AxiosResponse } from 'axios'
 import { resolveUrl } from '../utils/environmentResolvers'
 import getRequestConfig from '../utils/requestConfigResolver'
-import type { User, UserToken, RegisterRequest, ErrorResponse } from '@mystash/shared'
+import type { User, UserToken, RegisterRequest, ErrorResponse, Credentials } from '@mystash/shared'
 
 const backendUrl = resolveUrl()
 const baseUrl = backendUrl + '/api'
@@ -20,7 +20,7 @@ const register = async (information: RegisterRequest): Promise<User | ErrorRespo
   return response.data
 }
 
-const login = async (credentials: any): Promise<UserToken> => {
+const login = async (credentials: Credentials): Promise<UserToken> => {
   const response: AxiosResponse<UserToken> = await API.post(
     `${baseUrl}/login`,
     credentials
